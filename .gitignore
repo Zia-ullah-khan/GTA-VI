@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large generated script volume dumps
+script_volumes.csv
+script_volumes.json
+**/script_volumes.csv
+**/script_volumes.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp

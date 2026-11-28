@@ -9,12 +9,22 @@ Research notes and derived data for GTA VI (Xbox build v1.0.2.1).
   - `fastest-vehicles.md`: the fastest road vehicles, placed spawns, and the best car in each area.
   - `vehicle-spawns.csv`: every special spawn, with its area, kind and performance figures.
   - `vehicle-performance.csv`: performance figures for all 251 vehicles.
+- `crate_loot/`: container crate loot odds, prop mappings, and generator/verification scripts.
+  - `README.md`: methodology, confirmed engine selection rules, and key zone odds.
+  - `data/`: `crate_pool_odds.csv`, `crate_prop_names.csv`, and `crate_zone_odds.csv`.
+  - `scripts/`: `build_crate_odds.py` and `crate_odds_evidence.py`.
+- `traffic/`: Leonida traffic schedules, zone geometry, area vehicle mixes, and interactive traffic atlas.
+  - `GTA6_TRAFFIC_MIX_BY_AREA.md`: area-by-area traffic mix report.
+  - `leonida_traffic_atlas.html` & `leonida_traffic_data.json`: interactive traffic map and dataset.
+  - `gta6_area_traffic_mix.csv`, `gta6_traffic_schedules.csv`, `gta6_traffic_zones_geometry.csv`.
+- `missions/`: mission flowcharts, mission order graphs, and speedrun routing notes.
+  - `gta6_mission_flow_chart.md`, `mission_flow.mmd`, `mission_order.json`, `SPEEDRUN_ROUTING_NOTES.md`.
+  - `flowcharts/`: chapter 1–5 and combined flowchart PNGs.
+  - `variants/`: alternative `claude/` and `antigravity_draft/` mission flow exports.
+- `scripts/`: Python analysis, extraction, and validation scripts.
+- `archive/`: archived raw extracted data (`extracted/`), intermediate dumps (`intermediate/`), and prior session logs (`session-96252013/`, `chat-96252013.*`, `MOVED-FROM.txt`).
 
-## What is not here
-
-The game's own files are not in this repository. That means no decompiled scripts, no raw archive
-contents, and no game text or dialogue. The tables here are derived from the game data, and
-descriptions taken from the game's text have been left out.
+## Disclaimer
 
 This is an unofficial research repository. It is not affiliated with or endorsed by Rockstar Games
 or Take-Two Interactive.
