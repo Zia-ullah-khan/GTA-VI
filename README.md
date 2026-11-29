@@ -21,6 +21,12 @@ Research notes and derived data for GTA VI (Xbox build v1.0.2.1).
   - `gta6_mission_flow_chart.md`, `mission_flow.mmd`, `mission_order.json`, `SPEEDRUN_ROUTING_NOTES.md`.
   - `flowcharts/`: chapter 1–5 and combined flowchart PNGs.
   - `variants/`: alternative `claude/` and `antigravity_draft/` mission flow exports.
+- `phone_calls/`: phone call, SMS message, and between-mission real-time wait beat mechanics (`ROB_DEATH`, `SNB` / `ban_wait_bombs`, and `func_2AEE49` timers).
+  - `README.md`: architecture, `func_2AEE49` real-time timer rules, case studies, timer breakdown, and native `0x03CDxxxx` gap.
+  - `data/`: `func_2AEE49_decoded.txt` and `phone_call_hashes.csv`.
+  - `scripts/`: `parse_func_2AEE49.py`.
+- `stats/`: native `CStatsMgr` and Stats Menu "Time Played" reverse-engineering notes (`game_scarlett_master.exe`).
+  - `README.md`: `Native.STATS.*` handlers, `CStatsMgr` singleton/vtable/updaters, and `0DRP` / `data.rpf` layout references.
 - `scripts/`: Python analysis, extraction, and validation scripts.
 - `archive/`: archived raw extracted data (`extracted/`), intermediate dumps (`intermediate/`), and prior session logs (`session-96252013/`, `chat-96252013.*`, `MOVED-FROM.txt`).
 

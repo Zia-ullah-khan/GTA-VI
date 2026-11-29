@@ -1,0 +1,25 @@
+category,name_or_label,joaat_hash,context_or_value,source_file
+contact,karim,0xDB158746,"SNB explosives / cell towers; registered in story000.ysc.cs func_04347A",story000.ysc.cs
+contact,valentina,0x58197A18,"Y Hotel money launderer; ROB_DEATH 30m/20m call chain",story000.ysc.cs
+contact,santino,0xDBB4D5E2,"Y Hotel concierge / reception note call in ROB_DEATH",story000.ysc.cs
+contact,brian,0x2913C629,"Chapter 1 & BAN_EXPLO partner",story000.ysc.cs
+contact,raul,0x8576521B,"Raul Bautista; SNB BAN_FINAL & ROB_DEATH crew",story000.ysc.cs
+flow_beat,ban_wait_bombs,0xC1CE346A,"Prepping the Explosives (group_index 140, Karim)",story000_0x3e2372000.pso
+flow_beat,ban_setup_wait,0x3CA9EEEE,"SNB setup wait flow node (native 0x03CDxxxx only)",story000_0x3e2372000.pso
+flow_beat,rob_wait_raul,0x014C7C10,"ROB wait for Raul flow node (native 0x03CDxxxx only)",story000_0x3e2372000.pso
+flow_group,snb_heist_group,0x00A1607F,"Shared SNB heist group hash across BAN_* missions",story000_0x3e2372000.pso
+flow_badge,wait_for_message_badge,0xFCB21626,"UI badge hash for Wait for a message",story000_0x3e2372000.pso
+text,wait_for_message,0xA938937F,"Wait for a message",table_0019be000.json
+text,ban_wait_bombs_title,0xC1CE346A,"Prepping the Explosives",table_0019be000.json
+text,ban_wait_bombs_desc,0x160E2C1E,"Karim needs time to prep the explosive charges Pete provided. He'll contact you when they're ready.",table_0019be000.json
+text,karim_almost_done_sms,0xD89BF552,"Jason and Lucia, those charges are almost done. Meet me at the warehouse when you guys are ready.",0xD2601E252151E04B.ysc.cs
+text,call_valentina_back,0x8C1268E0,"Call Valentina Back (group_index 136)",story_records.json
+text,valentina_negotiate_desc,0x236F6C1B,"Wait for Valentina to negotiate the hard drive deal, or call her to speed things up.",table_0019be000.json
+text,santino_letter_desc,0x5166FB17,"Santino reception letter / call prompt in ROB_DEATH",table_0019be000.json
+mission,BAN_EXPLO,0xEE41DCF6,"Company Property (index 64); pick up charges from Pete",cmissions.json
+mission,BAN_CARTE,0xB9F57AF0,"The Missing Link (index 65); 5m (0x493E0) in func_2AEE49",cmissions.json
+mission,BAN_SAFE,0x2B2CA2C9,"Safe Word (index 66); 5m (0x493E0) in func_2AEE49",cmissions.json
+mission,BAN_PKBMB,0x6BF5FC36,"Hidden Charges (index 69); cell towers with Karim",cmissions.json
+mission,FT_BAN_DISTR,0x373641D7,"Hidden Charges first-time/distraction script",cmissions.json
+mission,ROB_DEATH,0x10A6AF1B,"Sunset (index 99); GROUP 8 20m (0x124F80) + 30m (0x1B7740) key 56 gate",cmissions.json
+mission,AIR_FINAL,0x37108FFC,"VCIA Takedown (precedes ROB_DEATH 30m wait)",cmissions.json
