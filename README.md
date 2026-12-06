@@ -15,6 +15,7 @@ Research notes and derived data for GTA VI (Xbox build v1.0.2.1).
   - `scripts/`: `build_crate_odds.py` and `crate_odds_evidence.py`.
 - `traffic/`: Leonida traffic schedules, zone geometry, area vehicle mixes, and interactive traffic atlas.
   - `GTA6_TRAFFIC_MIX_BY_AREA.md`: area-by-area traffic mix report.
+  - `key_lento_areas.md`: Key Lento script/area-check hashes, traffic sub-areas (`region_keylento` / `region_northkeylento`), overlapping layers, and named POIs.
   - `leonida_traffic_atlas.html` & `leonida_traffic_data.json`: interactive traffic map and dataset.
   - `gta6_area_traffic_mix.csv`, `gta6_traffic_schedules.csv`, `gta6_traffic_zones_geometry.csv`.
 - `missions/`: mission flowcharts, mission order graphs, and speedrun routing notes.
@@ -22,7 +23,7 @@ Research notes and derived data for GTA VI (Xbox build v1.0.2.1).
   - `flowcharts/`: chapter 1–5 and combined flowchart PNGs.
   - `variants/`: alternative `claude/` and `antigravity_draft/` mission flow exports.
 - `phone_calls/`: phone call, SMS message, and between-mission real-time wait beat mechanics (`ROB_DEATH`, `SNB` / `ban_wait_bombs`, and `func_2AEE49` timers).
-  - `README.md`: architecture, `func_2AEE49` real-time timer rules, case studies, timer breakdown, and native `0x03CDxxxx` gap.
+  - `README.md`: architecture, `func_2AEE49` parallel area/real-time timers & 10s dispatch delay, case studies, `0x03CDxxxx` accessors, and Ch.1/Ch.2 raw-file checks.
   - `data/`: `func_2AEE49_decoded.txt` and `phone_call_hashes.csv`.
   - `scripts/`: `parse_func_2AEE49.py`.
 - `stats/`: native `CStatsMgr` and Stats Menu "Time Played" reverse-engineering notes (`game_scarlett_master.exe`).

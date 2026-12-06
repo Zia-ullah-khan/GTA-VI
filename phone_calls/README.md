@@ -7,6 +7,7 @@ Reverse-engineered mechanics for phone calls, SMS messages, and timed between-mi
 | Path | What it is |
 |---|---|
 | `README.md` | This file: architecture, timer mechanics, verified case studies (`ROB_DEATH`, `SNB`), and known gaps |
+| `data/func_2AEE49_beats.csv` | Clean searchable CSV of all 203 `func_2AEE49` beat checks with resolved areas, dwell times, missions, contacts, and timers |
 | `data/func_2AEE49_decoded.txt` | Decoded dump of all 9 condition groups and 145+ beat entries in `0xD2601E252151E04B.ysc.cs` `func_2AEE49` |
 | `data/phone_call_hashes.csv` | Structured reference of verified contact, beat, text, mission, and script hashes |
 | `scripts/parse_func_2AEE49.py` | Parser script that extracts and decodes `func_2AEE49` from `0xD2601E252151E04B.ysc.cs` |
@@ -26,8 +27,11 @@ Reverse-engineered mechanics for phone calls, SMS messages, and timed between-mi
 3. **Contact & Encounter Registration (`story000.ysc.cs`, `0x0DC5CFBFA0C6288D.ysc.cs`, `0x0CB4AD0F8360F51B.ysc.cs`)**
    - `story000.ysc.cs` `func_04347A` registers world-coordinate/encounter callbacks via `func_26660B` for contacts such as Karim (`0xDB158746`), Valentina (`0x58197A18`), Santino (`0xDBB4D5E2`), and Brian (`0x2913C629`).
    - `0x0DC5CFBFA0C6288D.ysc.cs` and `0x0CB4AD0F8360F51B.ysc.cs` manage contact state and character-specific phone/message handling.
-4. **Native C++ Flow Evaluator (`game_scarlett_master.exe` RVA `0x03CDxxxx`)**
-   - Data-driven flow beats that never appear in `.ysc.cs` scripts (such as `ban_wait_bombs` `0xC1CE346A`, `ban_setup_wait` `0x3CA9EEEE`, `rob_wait_raul` `0x014C7C10`) are evaluated natively via `0x03CDxxxx` natives (e.g., `Native._0x480014E54CD33903` and `Native._0xF14DCB878CEA7BD8`).
+4. **Native C++ Flow Accessors (`game_scarlett_master.exe` RVA `0x03CDxxxx`)**
+   - Data-driven flow beats that never appear in `.ysc.cs` scripts (such as `ban_wait_bombs` `0xC1CE346A`, `ban_setup_wait` `0x3CA9EEEE`, `rob_wait_raul` `0x014C7C10`) are accessed via generic `0x03CDxxxx` PSO natives:
+     - `Native._0x480014E54CD33903` (`RVA 0x03CD6C10` → `0x03CDC7F0` → `0x00410BE0`): open-addressed SIMD hash-map lookup over flow records.
+     - `Native._0xF14DCB878CEA7BD8` (`RVA 0x03CD0310` → `0x03CE3B30` → `0x02F69700`): array-contains check on a flow record.
+   - Additional `story000.rpf` PSOs decoded: `story000_0x11b4a0000.pso` (3 blocks, `733` + `67,678` rows) is a dialogue/asset lookup table, and `story000_0x35ff74000.pso` (`tree_35ff74000.json`) is the `.pso.meta` manifest mapping mission IDs (e.g., `f7fabd00:MTL_CONT` → `mtl_cont.pso.meta`).
 
 ---
 
@@ -42,6 +46,12 @@ Script-side between-mission call timers use **real-time elapsed milliseconds**, 
 2. **`type_7DAA90D03374C499` — `func_0E32D1(obj, state, ms)`** (evaluated by `func_0E32A5`, lines `490790–490806`):
    - Checks `(state->0x8C + Native.MISC.GET_GAME_TIMER() - state->0x90) >= ms`.
    - `p0+0x8C` / `p0+0x90` is a real-time `GET_GAME_TIMER()` accumulator updated on mission end (`0x8C += GET_GAME_TIMER() - 0x90` at line `649253`).
+
+### Parallel Area & Real Timer Evaluation + Dispatch Delay
+- **Area timers and real timers run in parallel, not sequentially:**
+  - The beat evaluator (`0xD2601E252151E04B.ysc.cs` lines `1736738–1736780`) loops over every condition in a beat's condition array (`local_56`) every tick via `Virtual.type_901C0B71235238D5.Method_4(...)` and fires once **all** conditions are simultaneously true.
+  - The area dwell helper (`func_0F2752`, lines `521912–521960`) checks whether the player is currently inside the area (`Method_26`) and whether `_GET_GAME_TIMER_NON_SCALED_CLIPPED() - area_entry_time > dwell_ms` (`p0->0x14`, e.g., `20s`). `area_entry_time` starts on area entry and overlaps with any running real-time timer; leaving and re-entering resets `area_entry_time`.
+- **Built-in 10s dispatch delay (`func_34AAC7`, lines `1677539–1677578`):** When a beat's conditions pass, if flag bits `0` and `1` are not set in `p0+0xD0` (e.g., Brian's `1m` beat `0xD08D30E9` at lines `1391001–1391014`, where `p3 = 32`), the dispatcher sets `local_1 = 10000` (`10s`) and calls `func_34AAC7(p0, 10000)` before firing.
 
 ### Practical Consequences for Gameplay & Speedrunning
 - **Sleeping / Advancing In-Game Clock:** Does **not** advance `GET_GAME_TIMER()` or `_GET_GAME_TIMER_NON_SCALED_CLIPPED()`, so sleeping cannot skip `func_2AEE49` real-time waits.
@@ -128,4 +138,25 @@ Common millisecond constants observed in `func_2AEE49` and `func_29F401`:
 - `0x124F80` (20m / 1,200,000 ms) — `ROB_DEATH` `GROUP 8` (`0x757C8D91`), `0xFFFFFFFF9E6E79B3`
 - `0x1B7740` (30m / 1,800,000 ms) — `key 56` (`0xFFFFFFFFA27AC073`), `0x7532B7E9`, `0x72984A8D`
 - `0x36EE80` (60m / 3,600,000 ms) — `[0.20]` (`0x2883A3C2`, `func_0E32D1(..., 0x0036EE80)`)
+
+---
+
+## 6. Additional Raw-File Checks (Chapter 2 `$15,000` / *Afternoon Delight* & Chapter 1 *Island Dreams*)
+
+### Chapter 2: `$15,000` Objective & Vicki's Pre-*Afternoon Delight* (`MTL_CONT`) Call
+- **Text table (`table_0019be000.json`):** Contains `45e209f5` (*"Make at least $15,000 while Dre'Quan sorts out a place to stay in Vice City. Deposit cash into BuckMe to keep it safer."*), `7b245cf7` (*"Your BuckMe ~BLIP_APP_PAYMENT~ account balance limit was increased to $15,000."*), `e37c0e60` (*"Vicki wants to rob her boss and split the cash. Meet her at Delights."*), and `bff85496` / `17ce11e7` (*"Make some money... Deposit cash into BuckMe..."*).
+- **Script & binary search across all 746 `.ysc.cs` scripts, `game_scarlett_master.exe`, and extracted `flow/` PSOs:**
+  - `0x45E209F5`, `0x7B245CF7`, and `0xE37C0E60` have **0 hits** in `.ysc.cs`, `game_scarlett_master.exe`, and extracted `flow/` PSOs (`0xB9CBB6F6` appears in `0x0C597BFD19CBE05E.ysc.cs` for the BuckMe intro).
+  - `0x3A98` (`15000` int32) comparisons in scripts are `15,000 ms` timeouts (`Virtual.type_2F9CC3D3ED0456D2.Method_15`, `IS_INTERIOR_READY`, `IS_PED_USING_ANY_SCENARIO`, `Random.Next`), not cash gates.
+  - `0x16E360` (`1,500,000` cents) appears only once (`0xBD556B134276941D.ysc.cs` at byte `2130011`, Chapter 5 `BIL_PRECI`).
+  - `MTL_CONT` (`0xF7FABD00`) has an empty condition array (`NewArray(0)`) at `0xD2601E252151E04B.ysc.cs` line `1200841`, is absent from `func_29F224`, and its only `func_2AEE49` entries (`0x63b00507`, `0x505fde67` at lines `1391694`–`1391717`) are **2 minutes (`0x1D4C0`) after `MTL_CONT`**.
+  - **Gap:** Any pre-*Afternoon Delight* Vicki call / `$15,000` gate lives inside `mtl_cont.pso.meta` (still packed in `story000.rpf`, per `tree_35ff74000.json` `block 1, row 494`).
+
+### Chapter 1: *Island Dreams* (`CSC_TRH_CHART`, `0x617A1865`)
+- **All 746 `.ysc.cs` scripts:** `0x617A1865` only appears in `0x0A6ECD814BD0DF36.ysc.cs` (mission script), `0xEBEE5C6E02300FEF.ysc.cs` (launcher), and `0xD2601E252151E04B.ysc.cs` (mission-ID switch at byte `21787545`), plus two `func_2AEE49` beats for `idx 9`: `0x2883A3C2` (lines `1390982`–`1390998`, paired with `AO_SHOW_L_EXP` `idx 62` and `0x36EE80` `60m`) and `0xB3E64974` (lines `1391779`–`1391799`, paired with `idx 77`, `ROB_BANK` `idx 58`, `CLB_PROMO` `idx 85`). It is not required for any Chapter 1 mission in script.
+- **`story000_0x3e2372000.pso` (`story_records.json`) & `table_0019be000.json`:** Grouped under Kenton (`0x77619651`) in `group_index: 160` alongside `0x8acced29` (*"Maritime Disputes"*) and `0x8286bde8` (*"Treasure Hunter - Rivals"*).
+
+### Key Lento Area Checks (`func_0F26D5` / `func_14043B`)
+- `func_2AEE49` only checks the top-level `"Key Lento"` district hash (`0x1648C4D5`, `15s` dwell at line `1393094`); `"North Key Lento"` (`0xC69A83A0`) does not appear in any `.ysc.cs` script. See [../traffic/key_lento_areas.md](../traffic/key_lento_areas.md) for the full zone/sub-area/POI breakdown.
+
 
